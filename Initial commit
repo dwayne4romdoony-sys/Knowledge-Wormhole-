@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Knowledge Wormhole - Accelerate Synthesis</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #00cccc;
+            --dark-text: #333333;
+            --accent-color: #ff6b6b;
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: var(--dark-text);
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #009999);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        /* Metric Box Styling */
+        .metric-box {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .big-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        /* Calculator Styling */
+        #calculator {
+            background-color: #e0ffff;
+            border: 1px dashed var(--primary-color);
+        }
+
+        .calculator-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        #baseline-time {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 80px;
+            text-align: center;
+            font-size: 1em;
+        }
+
+        #time-unit {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        #calculate-btn {
+            background-color: var(--primary-color);
+            color: var(--dark-text);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #calculate-btn:hover {
+            background-color: #00aaaa;
+        }
+
+        /* Results Area Styling */
+        .results {
+            margin-top: 15px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: white;
+        }
+
+        .results h3 {
+            color: var(--dark-text);
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 5px;
+        }
+
+        .result-number {
+            font-size: 1.2em;
+            font-weight: 900;
+        }
+
+        .saved {
+            color: green;
+        }
+
+        .new-itt {
+            color: var(--accent-color);
+        }
+
+        .ikd-message {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f0f8ff;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .ikd-boost {
+            font-size: 1.5em;
+            color: #000080;
+        }
+
+        /* Error Message */
+        .error-message {
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        /* CTA Section */
+        .button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--dark-text);
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 1rem 0;
+            transition: transform 0.2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--dark-text);
+            color: white;
+            margin-top: 2rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .calculator-form {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            #baseline-time, #time-unit {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .big-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header role="banner" aria-label="Main header">
+        <h1 id="main-heading">The Knowledge Wormhole</h1>
+        <p class="tagline" aria-describedby="main-heading">Stop Scaffolding Lag. Achieve 3x Integrative Knowledge Density.</p>
+    </header>
+
+    <main>
+        
+        <section id="problem">
+            <h2>The Problem: Scaffolding Lag 📉</h2>
+            <p>Traditional scaffolding introduces significant <strong>delays and fragmentation</strong>. Learners spend excessive time on redundant foundations instead of mastering core knowledge, creating gaps in understanding.</p>
+        </section>
+
+        <section id="solution">
+            <h2>The Solution: Knowledge Wormhole ✨</h2>
+            <p>We collapse scaffolding into an integrated vehicle for learning. Leveraging <strong>Integrative Knowledge Density (IKD)</strong>, we connect domains at velocity, eliminating gaps and accelerating mastery.</p>
+        </section>
+
+        <section id="metrics">
+            <h2>The Impact: Efficiency You Can Quantify 🚀</h2>
+            <p>Our method delivers a <strong>66% Reduction in Intellectual Travel Time (ITT)</strong>, meaning material is mastered faster and more efficiently.</p>
+            <div class="metric-box">
+                <span class="big-number" id="itt-number">0</span>
+                <p>Reduction in Intellectual Travel Time (ITT)</p>
+            </div>
+        </section>
+
+        <section id="calculator">
+            <h2>ITT Savings Calculator ⏳</h2>
+            <p>Quantify your efficiency gains. Enter your current estimated learning time for a complex domain.</p>
+            
+            <div class="calculator-form">
+                <label for="baseline-time">Baseline Learning Time:</label>
+                <input type="number" id="baseline-time" min="1" value="10" placeholder="e.g., 10">
+                <select id="time-unit">
+                    <option value="weeks">Weeks</option>
+                    <option value="hours">Hours</option>
+                </select>
+                <button id="calculate-btn">Calculate Your Wormhole Impact</button>
+            </div>
+
+            <div class="results" id="calculator-results">
+                <p class="initial-message">Enter a time and click 'Calculate' to see your potential savings.</p>
+            </div>
+        </section>
+        
+        <section id="cta">
+            <h2>Next Step: Future-Proof Your Curriculum</h2>
+            <p>Ready to see the measurable pedagogical impact?</p>
+            <a href="link-to-your-whitepaper-pdf" target="_blank" class="button">Request the White Paper</a>
+            <p>Pilot Program set for Q1 2023.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 The Knowledge Wormhole</p>
+    </footer>
+
+    <script>
+        // Cache DOM elements
+        const elements = {
+            ittNumber: document.getElementById("itt-number"),
+            calculateBtn: document.getElementById('calculate-btn'),
+            baselineInput: document.getElementById('baseline-time'),
+            unitSelect: document.getElementById('time-unit'),
+            resultsDiv: document.getElementById('calculator-results')
+        };
+
+        // --- 1. ITT Counter Animation Logic ---
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start); // No % during animation
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    obj.innerHTML = end + "%"; // Add % only at the end
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Intersection Observer for Counter
+        const observerOptions = {
+            root: null,
+            rootMargin: "0px",
+            threshold: 0.5 
+        };
+
+        const observerCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateValue(elements.ittNumber, 0, 66, 2000);
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+        if (elements.ittNumber) {
+            observer.observe(elements.ittNumber);
+        }
+
+        // --- 2. ITT Calculator Logic ---
+        let debounceTimer;
+
+        function calculateImpact() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                const baselineTime = parseFloat(elements.baselineInput.value);
+                
+                // Enhanced Input Validation
+                if (isNaN(baselineTime) || baselineTime <= 0 || !/^\d+\.?\d*$/.test(elements.baselineInput.value)) {
+                    elements.resultsDiv.innerHTML = '<p class="error-message">Please enter a valid positive number.</p>';
+                    return;
+                }
+                
+                const unit = elements.unitSelect.value;
+                const ittStart = baselineTime;
+                const ittReductionRate = 0.66; 
+                const newITT = baselineTime * (1 - ittReductionRate);
+                const timeSaved = baselineTime * ittReductionRate; 
+                const ikdIncrease = 3;
+                
+                elements.resultsDiv.innerHTML = `
+                    <h3>Your Wormhole Impact Results:</h3>
+                    <p>Your Baseline Time: <strong class="result-number">${ittStart.toFixed(1)} ${unit}</strong></p>
+                    
+                    <div class="impact-summary">
+                        <p>Time Saved (66% ITT Reduction): <strong class="result-number saved">${timeSaved.toFixed(1)} ${unit}</strong></p>
+                        <p><strong>New Intellectual Travel Time:</strong> <strong class="result-number new-itt">${newITT.toFixed(1)} ${unit}</strong></p>
+                    </div>
+
+                    <p class="ikd-message">Achieving deep mastery in the reduced time corresponds to a <strong class="ikd-boost">${ikdIncrease}x Integrative Knowledge Density (IKD)</strong>.</p>
+                    <p><strong>Faster synthesis, deeper mastery.</strong></p>
+                `;
+            }, 300); // Debounce delay
+        }
+
+        // Event Listeners with Debounce
+        if (elements.calculateBtn) {
+            elements.calculateBtn.addEventListener('click', calculateImpact);
+            elements.baselineInput.addEventListener('input', calculateImpact);
+            elements.unitSelect.addEventListener('change', calculateImpact);
+        }
+
+        console.log("Knowledge Wormhole App script loaded successfully with enhancements.");
+    </script>
+</body>
+</html>
